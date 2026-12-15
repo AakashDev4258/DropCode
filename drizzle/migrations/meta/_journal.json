@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1790693628094,
+      "tag": "0000_create_dropcode_rooms",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790860236154,
+      "tag": "0001_lock_cleanup_function",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790907026996,
+      "tag": "0002_add_device_tokens_and_cron_cleanup",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793756320940,
+      "tag": "0003_unload_close_grace",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796782388346,
+      "tag": "0004_atomic_device_lifecycle",
+      "breakpoints": true
+    }
+  ]
+}
