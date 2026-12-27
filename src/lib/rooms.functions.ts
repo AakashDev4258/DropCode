@@ -127,7 +127,7 @@ export type RoomLookupResult =
   | { ok: false; reason: "not_found" | "expired" | "error" };
 
 export const getRoom = createServerFn({ method: "POST" })
-  .inputValidator((data: { code: string; deviceToken: string }) => {
+  .validator((data: { code: string; deviceToken: string }) => {
     if (!isValidCode(data?.code)) throw new Error("Invalid room code");
     return { code: data.code, deviceToken: String(data.deviceToken ?? "") };
   })
@@ -174,7 +174,7 @@ export const getRoom = createServerFn({ method: "POST" })
   });
 
 export const joinRoom = createServerFn({ method: "POST" })
-  .inputValidator((data: { code: string }) => ({ code: String(data?.code ?? "").trim() }))
+  .validator((data: { code: string }) => ({ code: String(data?.code ?? "").trim() }))
   .handler(async ({ data }): Promise<JoinResult> => {
     if (!isValidCode(data.code)) return { ok: false, reason: "invalid" };
 
@@ -261,7 +261,7 @@ export const joinRoom = createServerFn({ method: "POST" })
   });
 
 export const leaveRoom = createServerFn({ method: "POST" })
-  .inputValidator((data: { code: string; deviceToken: string }) => ({
+  .validator((data: { code: string; deviceToken: string }) => ({
     code: String(data?.code ?? "").trim(),
     deviceToken: String(data?.deviceToken ?? ""),
   }))
@@ -277,7 +277,7 @@ export const leaveRoom = createServerFn({ method: "POST" })
  * token here within the grace window, restoring the room to its prior state.
  */
 export const reclaimRoom = createServerFn({ method: "POST" })
-  .inputValidator((data: { code: string; deviceToken: string }) => ({
+  .validator((data: { code: string; deviceToken: string }) => ({
     code: String(data?.code ?? "").trim(),
     deviceToken: String(data?.deviceToken ?? ""),
   }))
